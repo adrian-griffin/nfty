@@ -5,7 +5,7 @@
 [![MIT License][license-shield]][license-url]  
 [![Go Reference][reference-shield]][reference-url]
 [![Go Version][goversion-shield]][goversion-url]
-[![Go Report Card][reportcard-shield]][reportcard-url]
+[![CI][ci-shield]][ci-url]
 
 <br/>
 
@@ -25,7 +25,7 @@ I wanted a one-shot, single-binary CLI tool to preview planned firewall changes,
 
 Each time a ruleset is applied by nfty, automatic config rollback is put on a timer, stopped only with a `nfty confirm` (120s default). 
 
-Additionally, nfty performs firewall flow and logic validations before apply, so unsafe changes will rbe flagged. The hope is to make hardening more approachable for those who are not as familiar with firewalling or to catch mistakes. A user more confident in their ruleset and with the safety of automatic rollbacks is a user who's more likely to firewall every box on their network - and a more secure world is a better world!
+Additionally, nfty performs firewall flow and logic validations before apply, so unsafe changes will be flagged. The hope is to make hardening more approachable for those who are not as familiar with firewalling or to catch mistakes. A user more confident in their ruleset and with the safety of automatic rollbacks is a user who's more likely to firewall every box on their network - and a more secure world is a better world!
 
 Additional details on how the rollback functionality works, its guards, and its failsafes can be found here [Commit Confirm/Rollback](#rollbackcommit-confirm-safety)
 
@@ -203,8 +203,8 @@ The netns suite runs the rollbacks next to a mock Docker table, and checks that:
 [reference-shield]: https://pkg.go.dev/badge/github.com/adrian-griffin/nfty.svg
 [reference-url]: https://pkg.go.dev/github.com/adrian-griffin/nfty
 
-[reportcard-shield]: https://goreportcard.com/badge/github.com/adrian-griffin/nfty
-[reportcard-url]: https://goreportcard.com/report/github.com/adrian-griffin/nfty
+[ci-shield]: https://github.com/adrian-griffin/nfty/actions/workflows/ci.yml/badge.svg?branch=main
+[ci-url]: https://github.com/adrian-griffin/nfty/actions/workflows/ci.yml
 
 [license-shield]: https://img.shields.io/github/license/adrian-griffin/nfty
 [license-url]: https://github.com/adrian-griffin/nfty/blob/main/LICENSE
