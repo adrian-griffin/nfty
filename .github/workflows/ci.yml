@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      - name: install nftables
+        run: sudo apt-get update && sudo apt-get install -y nftables
+
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+
+      - name: build
+        run: go build ./...
+
+      - name: vet
+        run: go vet ./...
+
+      - name: unit tests
+        run: go test ./... -count=1
+
+      # real-kernel rollback tests, run as fake root, inside a throwaway network namespace
+      # ubuntu restricts unprivileged user namespaces via apparmor, so that's lifted first
+      - name: netns tests
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          unshare -rn env PATH="$PATH:/usr/sbin" NFTY_NETNS_TEST=1 go test ./internal/commit -run NetNS -count=1 -v
+
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
