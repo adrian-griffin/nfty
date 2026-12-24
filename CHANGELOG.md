@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `nfty rollback` with nothing pending re-applies the confirmed ruleset
 - if the confirmed ruleset fails to apply during rollback, nfty WIPES its own tables in emergency failstates
 - status struct reworked to serve both the TUI and the CLI
+- byte counts and file sizes are shown in KiB/MiB/GiB/TiB
 
 ### Fixed
 - rollback no longer touches other, existing tables (eg: docker)

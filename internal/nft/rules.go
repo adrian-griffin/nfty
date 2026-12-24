@@ -113,7 +113,7 @@ func Generate(cfg *config.Config) (string, error) {
 	// shebang
 	nftablesOutput.WriteString("#!/usr/sbin/nft -f\n\n")
 
-	// atomic table cleanup, because nft is sketchy af
+	// atomic table cleanup
 	// always create table-name, then delete it to ensure a clean slate during rule application
 	nftablesOutput.WriteString(DeleteTables(cfg.Core.Table))
 	nftablesOutput.WriteString("\n")
