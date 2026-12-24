@@ -410,15 +410,47 @@ func validateNFTIdentifier(value, field string) error {
 	}
 	// max len
 	if len(value) > 64 {
-		return fmt.Errorf("%s %q is too long (64 characters max)", field, value)
+		return fmt.Errorf("%s %q is too long (64 chars max)", field, value)
 	}
-	// must match allowed regex pattern/allowed chars
+	// must match allowed regex pattern and allowed chars
 	if !nftIdentifierPattern.MatchString(value) {
 		return fmt.Errorf("%s %q must start with a letter and contain only "+
-			"letters, digits, underscores, dots, or hyphens", field, value)
+			"alphanumeric characters, underscores, dots, or hyphens", field, value)
 	}
 	// return no error if all checks pass
 	return nil
+}
+
+// list of table names that are reserved by other tools and must not be used or cleared by nfty
+var reservedTableNames = []string{
+	"filter", "nat", "mangle", "raw", "security",
+	"docker-bridges",
+	"firewalld", "libvirt_network", "incus", "netavark", "kube-proxy",
+	"f2b-table", "crowdsec", "crowdsec6",
+}
+
+// rejects table reserved table names, case insensitively
+func checkReservedTableName(name, field string) error {
+	for _, reserved := range reservedTableNames {
+		if strings.EqualFold(name, reserved) {
+			return fmt.Errorf("%s %q is reserved: another tool owns a table by that name, pick a unique name, eg: \"nfty-%s\"",
+				field, name, strings.ToLower(name))
+		}
+	}
+	return nil
+}
+
+// validates a table name for both config and state-file use
+func validateTableName(name, field string) error {
+	if err := validateNFTIdentifier(name, field); err != nil {
+		return err
+	}
+	return checkReservedTableName(name, field)
+}
+
+// validates a table name that did NOT come through config validation, such as one read from a state file
+func ValidateTableName(name string) error {
+	return validateTableName(name, "table name")
 }
 
 // set chains.policy defaults

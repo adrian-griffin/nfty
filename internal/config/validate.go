@@ -110,8 +110,8 @@ func validateConfig(cfg *Config) error {
 		}
 	}
 
-	// and the table name, same reason
-	if err := validateNFTIdentifier(cfg.Core.Table, "core.table"); err != nil {
+	// and the table name, it must not collide with another tool's table
+	if err := validateTableName(cfg.Core.Table, "core.table"); err != nil {
 		return err
 	}
 

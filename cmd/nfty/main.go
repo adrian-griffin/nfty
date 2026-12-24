@@ -12,6 +12,7 @@ import (
 	"github.com/adrian-griffin/nfty/internal/meta"
 	"github.com/adrian-griffin/nfty/internal/nft"
 	"github.com/adrian-griffin/nfty/internal/tools"
+	"github.com/adrian-griffin/nfty/internal/tui"
 )
 
 func main() {
@@ -50,10 +51,10 @@ func main() {
 		})
 	}
 
-	// subcommand routing
+	// if nothing is passed, open tui
 	if len(os.Args) < 2 {
-		printUsage()
-		os.Exit(1)
+		tui.Run(nil)
+		return
 	}
 
 	switch os.Args[1] {
@@ -61,14 +62,14 @@ func main() {
 		commit.RunApply(os.Args[2:])
 	case "status":
 		core.RunStatus()
+	case "tui":
+		tui.Run(os.Args[2:])
 	case "confirm":
 		commit.RunConfirm()
 	case "rollback":
 		commit.RunRollback()
 	case "rollback-if-pending":
 		commit.RunRollbackIfPending()
-	case "restore":
-		commit.RunRestore()
 	case "counters":
 		core.RunCounters()
 	case "diff":
@@ -92,13 +93,15 @@ func printUsage() {
 	fmt.Println("      --list-ruleset                 list target's NFT ruleset output")
 	fmt.Println("  status                           show current status")
 	fmt.Println("      --list-ruleset                 list current NFT ruleset output")
+	fmt.Println("  tui [config.toml]                interactive status view")
+	fmt.Println("                                     path defaults to the last applied config")
 	fmt.Println("  diff <config.toml>               show changes against current ruleset")
 	fmt.Println("  apply <config.toml>              apply target config")
 	fmt.Printf("      --commit-confirm <seconds>     set rollback timer (default: %d, min: %d)\n",
 		commit.DefaultConfirmSeconds, commit.MinConfirmSeconds)
 	fmt.Println("      --skip-confirm                 skip rollback timer (use with caution)")
 	fmt.Println("  confirm                          confirm pending config")
-	fmt.Println("  rollback                         revert to previous rule snapshot")
+	fmt.Println("  rollback                         undo a pending apply, or re-apply the previousconfirmed ruleset")
 	fmt.Println("  counters                         display counters/statistics")
 
 }
