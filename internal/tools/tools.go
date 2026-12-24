@@ -151,10 +151,10 @@ func FileInfo(path string) string {
 	switch {
 	// if < 1048576b (1MiB)
 	case size >= 1<<20:
-		sizeStr = fmt.Sprintf("%.1fMB", float64(size)/float64(1<<20))
+		sizeStr = fmt.Sprintf("%.1fMiB", float64(size)/float64(1<<20))
 		// if < 1024 (1KiB)
 	case size >= 1<<10:
-		sizeStr = fmt.Sprintf("%.1fKB", float64(size)/float64(1<<10))
+		sizeStr = fmt.Sprintf("%.1fKiB", float64(size)/float64(1<<10))
 	default:
 		sizeStr = fmt.Sprintf("%dB", size)
 	}

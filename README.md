@@ -21,7 +21,7 @@ A simple Linux firewall tool featuring diffs, user-friendly .toml config, rulese
 
 ## Why?
 
-I wanted a one-shot, single-binary CLI tool to preview planned firewall changes, apply them, and revert if not approved in time. Think Junos' `commit-confirmed` or MikroTik's `Safe Mode`, used by network engineers (like me) every day. Handy for everything from preventing SSH lockout on a bad change to testing and hardening your existing setup. Make a change, `nfty apply` it, test if everything looks good, and `nfty confirm`. If you get locked out or forget to confirm, changes revert to the previous state.
+I wanted a one-shot, single-binary CLI tool to preview planned firewall changes, apply them, and revert if not approved in time. Think Junos' `commit confirmed` or MikroTik's `Safe Mode`, used by network engineers (like me) every day. Handy for everything from preventing SSH lockout on a bad change to testing and hardening your existing setup. Make a change, `nfty apply` it, test if everything looks good, and `nfty confirm`. If you get locked out or forget to confirm, changes revert to the previous state.
 
 Each time a ruleset is applied by nfty, automatic config rollback is put on a timer, stopped only with a `nfty confirm` (120s default). 
 

@@ -105,11 +105,11 @@ func ParseCounters() ([]RuleCounter, error) {
 	return counters, nil
 }
 
-// converts byte count to human-readable string (KB, MB, GB)
+// converts byte count to human-readable string (KiB, MiB, GiB, TiB)
 func FormatBytes(b uint64) string {
 	switch {
 	// case for each range of bytes (1KiB, 1MiB, 1GiB)
-	// go's << operator is a bitwise left shift, so 1<<10 is 1024, 1<<20 is 1,048,576)
+	// go's << operator is a bitwise left shift, so 1<<10 is 1024, 1<<20 is 1,048,576
 	case b >= 1<<40:
 		return fmt.Sprintf("%.1f TiB", float64(b)/(1<<40))
 	case b >= 1<<30:
