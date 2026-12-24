@@ -69,8 +69,6 @@ func main() {
 		commit.RunRollback()
 	case "rollback-if-pending":
 		commit.RunRollbackIfPending()
-	case "restore":
-		commit.RunRestore()
 	case "counters":
 		core.RunCounters()
 	case "diff":
@@ -102,7 +100,7 @@ func printUsage() {
 		commit.DefaultConfirmSeconds, commit.MinConfirmSeconds)
 	fmt.Println("      --skip-confirm                 skip rollback timer (use with caution)")
 	fmt.Println("  confirm                          confirm pending config")
-	fmt.Println("  rollback                         revert to previous rule snapshot")
+	fmt.Println("  rollback                         undo a pending apply, or re-apply the previousconfirmed ruleset")
 	fmt.Println("  counters                         display counters/statistics")
 
 }

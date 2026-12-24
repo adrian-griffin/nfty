@@ -161,10 +161,3 @@ func RunRollback() {
 	}
 	fmt.Printf("  %s\n", colour.Green("✓ confirmed ruleset restored"))
 }
-
-// reapply the last known, good ruleset (for systemd on boot)
-func RunRestore() {
-	// [TODO]: read /var/nfty/active.nft
-	// [TODO]: apply via nft.ApplyScript()
-	fmt.Println("reboot restore not yet implemented")
-}

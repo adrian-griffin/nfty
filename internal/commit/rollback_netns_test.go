@@ -2,6 +2,7 @@
 // applies rulesets and operates rollbacks against the real kernel in dedicated, throwaway namespaces
 //
 // must be run under a dedicated namespace or will be skipped on go test:
+//
 //	unshare -rn env PATH="$PATH:/usr/sbin" NFTY_NETNS_TEST=1 go test ./internal/commit -run NetNS -count=1
 //
 // these tests refuse to run anywhere but a fresh namespace
@@ -32,6 +33,7 @@ table ip filter {
 	}
 }
 `
+
 // fake nfty config table A
 const netnsConfA = `
 [core]
