@@ -6,27 +6,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-### Add
+## [0.6.0] - 2026-Dec-23
+
+### Added
+- real-kernel tests for rollback path, in a throwaway network namespace
+- CI: gofmt, build, vet, unit tests, netns rollback tests, and govulncheck
 - interactive TUI for status display (`nfty tui`)
   - dynamic scaling for varying terminal widths
   - in-TUI config path editor
-  - help page, with stubs for future pages
+  - help and about page, with stubs for future pages
 - dynamic `.toml` path resolution
-- real-kernel tests for rollback path, in a throwaway network namespace
 
-### Change
-- rollback restores the last confirmed ruleset (`confirmed.nft`) instead of a snapshot of the live ruleset
+### Changed
+- rollback restores the previous confirmed ruleset (`confirmed.nft`) instead of a snapshot of the live ruleset
 - `confirm` persists the exact script that was applied, rather than a dump of the live ruleset
 - `nfty rollback` with nothing pending re-applies the confirmed ruleset
-- if confirmed ruleset fails to apply during rollback, nfty WIPES its own tables in emergency failstates
+- if the confirmed ruleset fails to apply during rollback, nfty WIPES its own tables in emergency failstates
 - status struct reworked to serve both the TUI and the CLI
 
 ### Fixed
 - rollback no longer touches other, existing tables (eg: docker)
 - renaming `[core] table` no longer leaves the old tables live
+- table names owned by other tools (`nat`, `filter`, `docker-bridges`, `incus`, etc.) are rejected, since nfty deletes and recreates its own table on every apply
+- README: state files, rollback behaviour, and Docker `forward` notes match the current build
+- the rollback timer fires within a second of its deadline, systemd's default allowed up to 60s of delay
+- warnings no longer count as errors, `check` exited 1 and non-interactive `apply` refused on any warning
+- running `nfty` without arguments no longer crashes when the TUI closes
 
-### Remove
+### Removed
 - `rollback.nft` and `running.nft` state files
+- `nfty restore`, which was a stub subcommand
 
 ## [0.5.1] - 2026-Aug-30
 - fixed port-range validation logic bug

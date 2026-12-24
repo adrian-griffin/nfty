@@ -324,8 +324,10 @@ func ScheduleRollback(seconds int, nftyBinary string) error {
 	// reset/wipe nfty unit timers
 	resetTimerUnits()
 	// create new unit timer
+	// AccuracySec defaults to 60s, so systemd can opt to fire a timer up to a minute late
 	err := exec.Command("systemd-run",
 		"--on-active="+fmt.Sprintf("%ds", seconds),
+		"--timer-property=AccuracySec=1s",
 		"--unit="+TimerUnit,
 		"--description=nfty commit rollback timer",
 		nftyBinary, "rollback-if-pending",

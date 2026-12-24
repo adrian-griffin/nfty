@@ -53,7 +53,8 @@ func main() {
 
 	// if nothing is passed, open tui
 	if len(os.Args) < 2 {
-		tui.Run(os.Args[1:])
+		tui.Run(nil)
+		return
 	}
 
 	switch os.Args[1] {

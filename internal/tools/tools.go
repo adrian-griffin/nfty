@@ -293,7 +293,7 @@ func ValidateCIDR(s string) error {
 }
 
 // writes notifications to stderr
-// returns number of alerts
+// returns number of errors, warnings are printed but not counted
 func PrintIssues(issues []Issue) int {
 	if len(issues) == 0 {
 		return 0
@@ -306,11 +306,12 @@ func PrintIssues(issues []Issue) int {
 		switch i.Severity {
 		case SeverityError:
 			marker = colour.Red("  ✗ ERROR  ")
+			// only errors count
+			errCount++
 		case SeverityWarn:
 			marker = colour.Yellow("  ⚠ WARN   ")
 		}
 
-		errCount++
 		// print rule reference
 		ref := ""
 		if i.RuleRef != "" {
